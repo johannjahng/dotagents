@@ -1,83 +1,95 @@
-# Tooling
+# Development
 
-<tooling goes here>
+## Tooling
 
-# Code Style Guidelines
+<!-- TODO: list the tools and versions needed to work on the project. -->
 
-- Do not add unnecessary comments to code; follow the Linux kernel's habit.
-  Explain what a change does and why in the commit message, not in comments.
-  Comment only where the code truly needs it, e.g. an odd-looking workaround
-  that someone could break while refactoring without knowing why it is there.
+## Build and Test Commands
 
-<other code style guidelines go here>
+<!-- TODO: list the commands to build, test, and lint the project. -->
 
-## Logging
+## Testing Instructions
 
-Keep each log line short and compact — a label, not a sentence.
+<!-- TODO: describe how tests are organized and when to add them. -->
 
-- Start every message with a **lowercase** first character and do not end it
-  with a period. Prefer `device not responding` over
-  `The device was not responding.`.
-- Exception: leave the first word as written when it is an acronym (`GPIO`,
-  `UART`, `I2C`, `SPI`), an identifier, or a brand or proper noun (`Linux`).
-  These keep their original casing.
+## Security Considerations
 
-<other logging conventions go here>
+<!-- TODO: describe the security considerations to keep in mind. -->
 
-# Build and Test Commands
+## Code Style
 
-<build and test commands go here>
+- Do not add unnecessary comments; follow the Linux kernel's practice. Explain
+  what a change does and why in the commit message, not in comments. Comment
+  only where the code truly needs it, such as an odd-looking workaround that
+  someone could break while refactoring without knowing why it is there.
 
-# Testing Instructions
+<!-- TODO: add other code style guidelines. -->
 
-<testing instructions go here>
+### Logging
 
-# Workflow
+Keep each log message short: a label, not a sentence.
 
-- Make file changes only in a git worktree of your own, never in the main
-  checkout: more than one AI session may be working in this file system at once,
-  and edits to a shared checkout collide. Create one with
+- Start every message with a lowercase letter and do not end it with a period.
+  Write `device not responding`, not `The device was not responding.`
+- Exception: keep the original casing of a first word that is an acronym
+  (`GPIO`, `UART`, `I2C`, `SPI`), an identifier, or a proper noun such as a
+  brand name (`Linux`).
+
+<!-- TODO: add other logging conventions. -->
+
+## Workflow
+
+- Make changes only in a git worktree of your own, never in the main checkout.
+  Several AI sessions may work in the same file system at once, and their edits
+  to a shared checkout would collide. Create a worktree with
   `git worktree add .agents/worktrees/<branch> -b <branch> origin/main`, work
   and commit there, and remove it with `git worktree remove` once the branch is
-  merged.
-- Never commit directly to the default branch; create a feature branch (see "Branches"
-  below).
-- Commit messages follow the Conventional Commits types (`feat`, `fix`, `docs`,
-  `chore`, `refactor`, …). See
+  merged. The repository's `.gitignore` excludes `/.agents/worktrees/`, so
+  worktrees never show up as untracked files; keep that entry.
+- Never commit directly to the default branch; create a feature branch instead
+  (see [Branches](#branches)).
+- Run the formatters before committing: `uvx rumdl fmt .` for Markdown. rumdl
+  uses its default rules unless the repository root contains a configuration
+  file (`.rumdl.toml`, `rumdl.toml`, or a `[tool.rumdl]` section in
+  `pyproject.toml`); add one to customize the rules.
+
+<!-- TODO: add other workflow rules. -->
+
+### Commits
+
+- Write commit messages in the Conventional Commits format, using types such
+  as `feat`, `fix`, `docs`, `chore`, and `refactor`. Other types are allowed
+  when none of these fits. For guidance on writing good messages, see
   [Git commit message](https://github.com/joelparkerhenderson/git-commit-message)
-  and [How to Write a Git Commit Message](https://cbea.ms/git-commit/). Verbs
-  are not strictly limited.
-- The repository's first commit is an empty `chore: add placeholder` commit on
-  the default branch. Keep it empty and never rewrite it; branches start from it or from
-  later commits of the default branch.
-- Run the formatters before committing — `uvx rumdl fmt .` for Markdown.
+  and [How to Write a Git Commit Message](https://cbea.ms/git-commit/).
+- The first commit of the repository is an empty `chore: add placeholder`
+  commit on the default branch. Keep it empty and never rewrite it. Every
+  branch starts from it or from a later commit on the default branch.
 
-<other workflow contents go here>
+### Branches
 
-## Branches
+- Do not use a forward slash in a branch name; the slash already separates the
+  remote name from the branch name, as in `origin/main`.
+- Name feature branches `<type>-<description>`, where `<type>` is a
+  Conventional Commits type, for example `docs-readme`.
+- Prefix branches that are meant for pull requests with `pr-`, for example
+  `pr-feat-flash-skip` or `pr-fix-crash-on-boot`. The prefix makes it easy to
+  find and delete pull request branches that were left behind after merging.
 
-- A branch name must not contain a forward slash, since the slash already
-  separates the remote name from the branch name (e.g. `origin/main`).
-- Name feature branches `<type>-<description>`, where `<type>` is the
-  Conventional Commits type (`feat`, `fix`, `docs`, `chore`, `refactor`, …).
-  E.g. `docs-readme`.
-- If the branches will be used as pull request branches, prefix them with `pr-`,
-  marks them as pull-request branches, so any not deleted after
-  merging are easy to identify and clean up manually. E.g. `pr-feat-flash-skip`,
-  `pr-fix-crash-on-boot`.
+<!-- TODO: add other branch conventions. -->
 
-<other branch conventions go here>
+### Pull Requests
 
-## Pull Requests
-
-- When opening a pull request, when a Jira ticket ID is given, start the title with the ID followed by a
-  short summary, e.g. `FW-1000 Add WROVER support` (the form Jira's and GitLab's
-  own docs use). For multiple tickets, list them space-separated
-  (`FW-1000 FW-1001 Description`) — though a single PR that spans more than one
-  ticket is usually a smell, so prefer one ticket per PR and split when you can.
-- The title uses this form, not the Conventional Commits format; commit messages
-  still follow Conventional Commits.
-- Request reviews from the code owners listed in `CODEOWNERS`. Exclude
+- If the pull request belongs to a ticket in an issue tracker such as Jira,
+  start the title with the ticket ID followed by a short summary, for example
+  `FW-1000 Add WROVER support`, so that the tracker can link the pull request
+  to the ticket. Separate multiple IDs with spaces, as in
+  `FW-1000 FW-1001 Add WROVER support`, but a pull request that spans several
+  tickets is usually a sign that it should be split; prefer one ticket per pull
+  request.
+- Pull request titles do not use the Conventional Commits format; the commit
+  messages inside the pull request still do.
+- Request reviews from the code owners listed in `CODEOWNERS`, excluding
   yourself if you are the author.
 
-<other pull request conventions go here>
+<!-- TODO: add other pull request conventions. -->
