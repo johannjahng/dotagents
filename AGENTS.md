@@ -14,7 +14,15 @@ commits, branches, and pull requests.
 
 ### What Not to Touch
 
-<!-- TODO: list files and directories that must not be changed. -->
+- Do not edit vendored code, such as Git submodules and third-party
+  directories. Change it upstream and update the pinned version instead.
+
+<!-- TODO: list other files and directories that must not be changed. -->
+
+## Design Rules
+
+The agreed design rules live in `docs/design-rules.md`. Follow them, and do not
+change them without asking.
 
 ## Documentation
 
@@ -31,5 +39,15 @@ Put everything else in documents under `docs/`:
 - `docs/design-rules.md`: the agreed design rules.
 - Any other subject gets a document of its own, such as `docs/wiring.md` or
   `docs/configuration.md`.
+
+`README.md` is also the index of these documents. It holds a table with one row
+per document, which links to the document and says in one line what it covers.
+Update the table whenever a document is added, renamed, or removed.
+
+End every document under `docs/` with a link back to the README:
+
+```markdown
+[Back to the README](../README.md)
+```
 
 <!-- TODO: add other documentation guidelines. -->
