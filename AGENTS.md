@@ -1,28 +1,35 @@
-# Project Overview
+# Agent Instructions
 
-<project overview goes here>
+Read [`docs/development.md`](docs/development.md) before you change anything.
+It describes the tooling, how to build and test, and the conventions for code,
+commits, branches, and pull requests.
 
-# File Structure
+## Project Overview
 
-<file structure goes here>
+<!-- TODO: describe what the project does and who it is for. -->
 
-## What Not to Touch
+## File Structure
 
-<what not to touch goes here>
+<!-- TODO: describe the layout of the repository. -->
 
-# Documentation Guidelines
+### What Not to Touch
 
-`README.md` is the entry point. Keep it brief and to the point, so that a
-reader sees at a glance what the project is for. Besides a short description,
-it shows what helps with that: a screenshot of the program when it has a
-graphical interface, the project's logo, and badges such as the build status.
-Leave everything else to the documents under `docs/`:
+<!-- TODO: list files and directories that must not be changed. -->
+
+## Documentation
+
+`README.md` is the entry point. Keep it brief so that readers see at a glance
+what the project is for. Besides a short description, include only what helps
+with that: the project's logo, badges such as the build status, and a
+screenshot if the program has a graphical interface.
+
+Put everything else in documents under `docs/`:
 
 - `docs/development.md`: the development environment, how to build and test,
   and the conventions to follow.
 - `docs/usage.md`: how to use the project.
 - `docs/design-rules.md`: the agreed design rules.
-- Every other subject gets its own document, such as `docs/wiring.md` or
+- Any other subject gets a document of its own, such as `docs/wiring.md` or
   `docs/configuration.md`.
 
-<other documentation guidelines go here>
+<!-- TODO: add other documentation guidelines. -->
