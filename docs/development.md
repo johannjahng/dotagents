@@ -52,6 +52,10 @@ Keep each log message short: a label, not a sentence.
   uses its default rules unless the repository root contains a configuration
   file (`.rumdl.toml`, `rumdl.toml`, or a `[tool.rumdl]` section in
   `pyproject.toml`); add one to customize the rules.
+- Run formatters only over the files this repository owns, never over vendored
+  code such as Git submodules or third-party directories. Exclude those paths
+  in the formatter's configuration, such as `exclude` in `.rumdl.toml`, so
+  that a plain run leaves them alone.
 
 <!-- TODO: add other workflow rules. -->
 
