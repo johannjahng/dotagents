@@ -108,4 +108,19 @@ Keep each log message short: a label, not a sentence.
 
 <!-- TODO: add other pull request conventions. -->
 
+### Releases
+
+- Put the changelog in the release itself, such as a GitHub release, so that
+  whoever downloads a version reads what changed in it on the same page.
+- List the changes since the previous release, grouped by kind, such as
+  Fixed, Added, Changed, and Documentation. Describe each change by what it
+  means for the people who use the project, not by its commits, and link the
+  pull request it came in.
+- End the notes with a link that compares the previous release with this one,
+  such as `https://github.com/<owner>/<repo>/compare/v1.0.1...v1.0.2`.
+- Attach what the release ships, such as built programs, and say which
+  systems each file is for.
+
+<!-- TODO: add other release conventions. -->
+
 [Back to the README](../README.md)
