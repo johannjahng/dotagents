@@ -51,10 +51,17 @@ Keep each log message short: a label, not a sentence.
   worktrees never show up as untracked files; keep that entry.
 - Never commit directly to the default branch; create a feature branch instead
   (see [Branches](#branches)).
-- Run the formatters before committing: `uvx rumdl fmt .` for Markdown. rumdl
-  uses its default rules unless the repository root contains a configuration
-  file (`.rumdl.toml`, `rumdl.toml`, or a `[tool.rumdl]` section in
-  `pyproject.toml`); add one to customize the rules.
+- Run the formatters before committing: `uvx rumdl@<version> fmt .` for
+  Markdown, then `uvx rumdl@<version> check .` for what it cannot fix itself.
+  rumdl uses its default rules unless the repository root contains a
+  configuration file (`.rumdl.toml`, `rumdl.toml`, or a `[tool.rumdl]` section
+  in `pyproject.toml`); add one to customize the rules.
+- Pin rumdl to one version when the project starts: take its latest release at
+  that time and write it in place of `<version>` in every rumdl command of this
+  document, such as `uvx rumdl@0.3.10 fmt .`. A new version can format the same
+  files differently, so that an unpinned run would reformat files nobody
+  changed. Bump the version only on purpose, in a commit of its own that also
+  holds the reformatted files.
 - Run formatters only over the files this repository owns, never over vendored
   code such as Git submodules or third-party directories. Exclude those paths
   in the formatter's configuration, such as `exclude` in `.rumdl.toml`, so
@@ -100,3 +107,5 @@ Keep each log message short: a label, not a sentence.
   yourself if you are the author.
 
 <!-- TODO: add other pull request conventions. -->
+
+[Back to the README](../README.md)

@@ -22,8 +22,8 @@ project's own.
   `--preview-features format-command` to silence the warning.
 
 - Configure rumdl under `[tool.rumdl]` in `pyproject.toml`, not in a file of its
-  own, and pin its version in the command, as in `uvx rumdl@0.3.5 fmt .`: a new
-  version can format differently. Bump the pin in a commit of its own.
+  own. Pin its version when the project starts, as
+  [Development](development.md#workflow) says.
 
 - Start the program through a `run` script at the root of the repository, so
   that nobody needs to remember the entry point:
@@ -220,3 +220,5 @@ signed, so SmartScreen or an antivirus program may also stop it silently.
 - Before committing, run `uv format` for Python, then
   `uvx rumdl@<version> fmt .` and `uvx rumdl@<version> check .` for Markdown.
   `uv format` only touches Python, so Markdown needs its own step.
+
+[Back to the README](../README.md)
