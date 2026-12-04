@@ -186,12 +186,14 @@ Before a release goes out, check that it is standalone:
 
 - On Windows, every DLL that the program and its unpacked modules load is
   either inside the program or part of Windows. The Universal C Runtime
-  (`api-ms-win-crt-*`) is part of Windows 10 and later, and the Visual C++
-  runtime DLLs come with Python and PySide6 and are packed into the program.
+  (`api-ms-win-crt-*`) is part of Windows, and the Visual C++ runtime DLLs come
+  with Python and with packages such as PySide6 and are packed into the
+  program.
 - The program contains no instructions beyond the baseline processor. Start it
   on the oldest processor available, or count the AVX instructions in its code.
-- The program starts on the oldest system version it supports, such as
-  Windows 10 version 1809 for Qt 6.8, with nothing else installed.
+- The program starts on the oldest version of each system it supports, with
+  nothing else installed. That version follows from what the dependencies
+  require, such as the GUI toolkit; write it down in `docs/development.md`.
 
 A GUI build has no console, so an error before the program sets up its own log
 shows nowhere. When a build does not start on some machine, make a diagnostic
