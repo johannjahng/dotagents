@@ -11,31 +11,16 @@ project's own.
   dependencies, and the commands. Set up the environment with `uv sync`, and
   run everything in it through `uv run ...`, never through a virtual
   environment activated by hand.
-
 - Target one minor version of [Python](https://www.python.org/), for example
   `requires-python = ">=3.13, <3.14"`, and do not use syntax newer than that
   version supports.
-
 - Format Python code with `uv format`, which runs Ruff's formatter. Its result
   is the single source of truth for formatting; do not hand-format against it.
   `uv format` is still marked experimental and says so on every run; pass
   `--preview-features format-command` to silence the warning.
-
 - Configure rumdl under `[tool.rumdl]` in `pyproject.toml`, not in a file of its
   own. Pin its version when the project starts, as
   [Development](development.md#workflow) says.
-
-- Start the program through a `run` script at the root of the repository, so
-  that nobody needs to remember the entry point:
-
-  ```bash
-  #!/usr/bin/env bash
-
-  cd -- "$(dirname -- "$0")"
-  uv run <script> "$@"
-  ```
-
-  `<script>` is the program's entry under `[project.scripts]`.
 
 ## Dependencies
 
@@ -105,7 +90,6 @@ project's own.
 | Task                         | Command                                                         |
 | ---------------------------- | --------------------------------------------------------------- |
 | Set up the environment       | `uv sync`                                                       |
-| Start the program            | `./run`                                                         |
 | Run the tests                | `uv run pytest`                                                 |
 | Format Python                | `uv format`                                                     |
 | Format Markdown              | `uvx rumdl@<version> fmt .`                                     |
