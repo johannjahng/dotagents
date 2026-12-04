@@ -1,5 +1,8 @@
 # Development
 
+For Python code, also follow [Python Development](development-python.md), which
+adds the rules for Python projects to the ones here.
+
 ## Tooling
 
 <!-- TODO: list the tools and versions needed to work on the project. -->
