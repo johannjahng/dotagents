@@ -3,6 +3,11 @@
 For Python code, also follow [Python Development](development-python.md), which
 adds the rules for Python projects to the ones here.
 
+<!-- TODO: add the development information that fits none of the sections
+below, such as links to the documents for the other languages the project
+uses, and remove the Python Development link if the project has no Python
+code. -->
+
 ## Tooling
 
 <!-- TODO: list the tools and versions needed to work on the project. -->
